@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>{{ dog.name }}</h1>
+<p><strong>Breed:</strong> {{ dog.breed }}</p>
+<p><strong>Age:</strong> {{ dog.age }}</p>
+<p><strong>Tags:</strong>
+  {% for tag in dog.tags.all %}
+    <span class="badge bg-secondary">{{ tag.name }}</span>
+  {% empty %}
+    <span>No tags</span>
+  {% endfor %}
+</p>
+
+<h3>Toys:</h3>
+<ul class="list-group mb-3">
+  {% for toy in dog.toy_set.all %}
+    <li class="list-group-item d-flex justify-content-between align-items-center">
+      <a href="{% url 'dogs:toy_detail' toy.id %}">{{ toy.name }}</a>
+      <div>
+        {% if user.is_authenticated %}
+          <a class="btn btn-sm btn-outline-secondary" href="{% url 'dogs:toy_update' toy.id %}">Edit</a>
+          <a class="btn btn-sm btn-outline-danger" href="{% url 'dogs:toy_delete' toy.id %}">Delete</a>
+        {% endif %}
+      </div>
+    </li>
+  {% empty %}
+    <li class="list-group-item">No toys yet.</li>
+  {% endfor %}
+</ul>
+
+{% if user.is_authenticated %}
+  <a class="btn btn-primary" href="{% url 'dogs:toy_create' dog.pk %}">Add Toy to this Dog</a>
+{% else %}
+  <a class="btn btn-secondary" href="{% url 'login' %}?next={% url 'dogs:dog_detail' dog.pk %}">Login to add toys</a>
+{% endif %}
+
+{% endblock %}

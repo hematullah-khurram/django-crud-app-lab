@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}Toys{% endblock %}
+
+{% block content %}
+<h1>Toys</h1>
+<ul class="list-group">
+  {% for toy in toys %}
+    <li class="list-group-item d-flex justify-content-between align-items-center">
+      <a href="{% url 'dogs:toy_detail' toy.id %}">{{ toy.name }}</a>
+      <small>{{ toy.dog.name }}</small>
+    </li>
+  {% empty %}
+    <li class="list-group-item">No toys yet.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

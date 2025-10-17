@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>Dogs</h1>
+  {% if user.is_authenticated %}
+    <a class="btn btn-primary mb-3" href="{% url 'dogs:dog_create' %}">Add Dog</a>
+  {% endif %}
+
+  <div class="row">
+    {% for dog in dogs %}
+      <div class="col-md-4 mb-3">
+        <div class="card">
+          <div class="card-body">
+            <h5 class="card-title"><a href="{% url 'dogs:dog_detail' dog.id %}">{{ dog.name }}</a></h5>
+            <p class="card-text">{{ dog.breed }}</p>
+          </div>
+        </div>
+      </div>
+    {% empty %}
+      <p>No dogs yet.</p>
+    {% endfor %}
+  </div>
+{% endblock %}

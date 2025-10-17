@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>{{ toy.name }}</h1>
+  <p><strong>Dog:</strong> <a href="{% url 'dogs:dog_detail' toy.dog.pk %}">{{ toy.dog.name }}</a></p>
+  <p><strong>Color:</strong> {{ toy.color }}</p>
+{% endblock %}
